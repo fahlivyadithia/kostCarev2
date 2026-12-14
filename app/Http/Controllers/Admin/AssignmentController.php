@@ -14,7 +14,10 @@ class AssignmentController extends Controller
 {
     public function index()
     {
-        $assignments = Assignment::with(['order.user', 'order.service', 'cleaner'])->latest()->paginate(15);
+        $assignments = Assignment::with(['order.user', 'order.service', 'cleaner'])
+            ->with(['evidence'])
+            ->latest()
+            ->paginate(15);
         $cleaners = User::where('role', 'cleaner')->orderBy('name')->get();
         $availableOrders = Order::where('status', 'verified')->whereDoesntHave('assignment')->orderBy('order_date')->get();
 

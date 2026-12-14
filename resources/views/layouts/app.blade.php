@@ -162,6 +162,52 @@
             color: var(--kc-green-dark);
         }
 
+        .kc-admin-shell .sidebar {
+            position: sticky;
+            top: 1.25rem;
+        }
+
+        .kc-admin-shell.sidebar-collapsed aside {
+            width: 82px;
+        }
+
+        .kc-admin-shell.sidebar-collapsed main {
+            width: calc(100% - 82px);
+        }
+
+        .kc-admin-shell.sidebar-collapsed .sidebar-label,
+        .kc-admin-shell.sidebar-collapsed .admin-profile-copy,
+        .kc-admin-shell.sidebar-collapsed .sidebar-heading {
+            display: none !important;
+        }
+
+        .kc-admin-shell.sidebar-collapsed .sidebar .nav-link {
+            justify-content: center;
+        }
+
+        @media (max-width: 991.98px) {
+            .kc-admin-shell > aside {
+                width: 100% !important;
+            }
+
+            .kc-admin-shell > main {
+                width: 100% !important;
+            }
+
+            .kc-admin-shell .sidebar {
+                position: static;
+            }
+
+            .kc-admin-shell .sidebar nav {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .admin-profile {
+                display: none !important;
+            }
+        }
+
         /* Cards & Buttons */
         .card, .kc-card {
             background: var(--kc-white);
@@ -639,17 +685,29 @@
 <div class="container py-4 py-lg-5 flex-grow-1">
     @auth
         @if(auth()->user()->role === 'admin')
-            <div class="row g-4">
+            <div class="row g-4 kc-admin-shell" id="kcAdminShell">
                 <aside class="col-lg-3 col-xl-2">
                     <div class="sidebar p-3">
-                        <div class="small text-muted fw-bold text-uppercase px-2 mb-2">Menu Admin</div>
+                        <div class="d-flex align-items-center justify-content-between px-2 mb-2">
+                            <div class="sidebar-heading small text-muted fw-bold text-uppercase">Menu Admin</div>
+                            <button class="btn btn-sm btn-light border" type="button" id="kcSidebarToggle" aria-label="Ciutkan sidebar">
+                                <i class="bi bi-layout-sidebar"></i>
+                            </button>
+                        </div>
                         <nav class="nav flex-column gap-1">
-                            <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Ringkasan</a>
-                            <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">Pesanan</a>
-                            <a class="nav-link {{ request()->routeIs('admin.assignments.*') ? 'active' : '' }}" href="{{ route('admin.assignments.index') }}">Penugasan</a>
-                            <a class="nav-link {{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}">Layanan</a>
-                            <a class="nav-link {{ request()->routeIs('admin.cleaners.*') ? 'active' : '' }}" href="{{ route('admin.cleaners.index') }}">Petugas</a>
+                            <a class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><i class="bi bi-grid-1x2-fill"></i><span class="sidebar-label">Ringkasan</span></a>
+                            <a class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}"><i class="bi bi-bag-check-fill"></i><span class="sidebar-label">Manajemen Pesanan</span></a>
+                            <a class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.assignments.*') ? 'active' : '' }}" href="{{ route('admin.assignments.index') }}"><i class="bi bi-person-workspace"></i><span class="sidebar-label">Penugasan Cleaner</span></a>
+                            <a class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}"><i class="bi bi-box-seam-fill"></i><span class="sidebar-label">Katalog Layanan</span></a>
+                            <a class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.cleaners.*') ? 'active' : '' }}" href="{{ route('admin.cleaners.index') }}"><i class="bi bi-people-fill"></i><span class="sidebar-label">Data Petugas</span></a>
                         </nav>
+                        <div class="admin-profile d-flex align-items-center gap-2 border-top mt-3 pt-3 px-1">
+                            <div class="kc-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                            <div class="admin-profile-copy overflow-hidden">
+                                <div class="fw-semibold small text-truncate">{{ auth()->user()->name }}</div>
+                                <div class="text-muted small text-truncate">{{ auth()->user()->email }}</div>
+                            </div>
+                        </div>
                     </div>
                 </aside>
                 <main class="col-lg-9 col-xl-10">@yield('content')</main>
@@ -672,6 +730,11 @@
                 new bootstrap.Toast(el).show();
             }
         });
+        const shell = document.getElementById('kcAdminShell');
+        const toggle = document.getElementById('kcSidebarToggle');
+        if (shell && toggle) {
+            toggle.addEventListener('click', () => shell.classList.toggle('sidebar-collapsed'));
+        }
     });
 </script>
 @stack('scripts')

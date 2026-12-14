@@ -33,6 +33,12 @@ class Service extends Model
             'description' => 'Kebersihan ruang tamu, lorong, dan ruang belajar bersama.',
             'fallback_image' => 'images/services/cleaning-area-bersama.svg',
         ],
+        'Cleaning Area Umum' => [
+            'icon' => 'bi-building',
+            'short' => 'Area Umum',
+            'description' => 'Kebersihan area bersama, lorong, balkon, dan ruang publik kos.',
+            'fallback_image' => 'images/services/cleaning-area-bersama.svg',
+        ],
         'Laundry' => [
             'icon' => 'bi-basket2',
             'short' => 'Laundry & Lipat',
@@ -44,6 +50,18 @@ class Service extends Model
             'short' => 'Deep Cleaning',
             'description' => 'Pembersihan menyeluruh ke sudut tersembunyi, kasur, dan sofa.',
             'fallback_image' => 'images/services/deep-cleaning.svg',
+        ],
+        'Paket Hemat' => [
+            'icon' => 'bi-box-seam',
+            'short' => 'Paket Hemat',
+            'description' => 'Bundling layanan kebersihan untuk hasil maksimal dengan harga hemat.',
+            'fallback_image' => 'images/services/paket-kos-lengkap.svg',
+        ],
+        'Sanitasi' => [
+            'icon' => 'bi-shield-check',
+            'short' => 'Sanitasi',
+            'description' => 'Disinfeksi ruangan dan sterilkan permukaan yang sering disentuh.',
+            'fallback_image' => 'images/services/premium-deep-cleaning.svg',
         ],
     ];
 

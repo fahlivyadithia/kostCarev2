@@ -37,7 +37,8 @@
         <input type="number" min="1" name="duration" class="form-control" value="{{ old('duration', $service->duration ?? '') }}" required>
     </div>
     <div class="col-md-4">
-        <label class="form-label">Path / URL Gambar <span class="text-muted small">(opsional)</span></label>
-        <input type="text" name="image" class="form-control" value="{{ old('image', $service->image ?? '') }}" placeholder="images/services/cleaning-kamar.svg">
+        <label class="form-label">Upload Gambar <span class="text-muted small">(opsional)</span></label>
+        <input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/webp,image/svg+xml">
+        <div class="form-text">JPG, PNG, WebP, atau SVG maksimal 2 MB.</div>
     </div>
 </div>

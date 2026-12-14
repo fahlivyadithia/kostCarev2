@@ -41,8 +41,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
-        Route::resource('services', ServiceController::class)->except('show');
-        Route::get('/cleaners', [CleanerController::class, 'index'])->name('cleaners.index');
+        Route::resource('services', ServiceController::class);
+        Route::resource('cleaners', CleanerController::class)->except('show');
         Route::resource('assignments', AdminAssignmentController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 });

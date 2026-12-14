@@ -221,6 +221,48 @@ class ServiceSeeder extends Seeder
                     'Sterilisasi menyeluruh dan inspeksi akhir detail oleh petugas senior',
                 ],
             ],
+            [
+                'name' => 'Cleaning Kamar Asrama',
+                'category' => 'Cleaning Kamar',
+                'price' => 40000,
+                'duration' => 75,
+                'image' => 'images/services/cleaning-kamar-standar.svg',
+                'description' => 'Pembersihan kamar asrama berukuran standar dengan pencucian lantai, pengelapan furnitur, dan penataan tempat tidur.',
+                'includes' => [
+                    'Menyapu dan mengepel lantai kamar asrama',
+                    'Mengelap meja, kursi, lemari, dan jendela',
+                    'Merapikan tempat tidur dan menyemprot pewangi',
+                    'Mengosongkan tempat sampah',
+                ],
+            ],
+            [
+                'name' => 'Cleaning Balkon',
+                'category' => 'Cleaning Area Bersama',
+                'price' => 30000,
+                'duration' => 45,
+                'image' => 'images/services/cleaning-area-bersama.svg',
+                'description' => 'Pembersihan balkon kos atau area jemuran, termasuk lantai, pagar, kaca, dan rak jemuran.',
+                'includes' => [
+                    'Menyapu dan mengepel lantai balkon',
+                    'Membersihkan pagar, rak jemuran, dan kusen',
+                    'Mengelap kaca jendela yang terjangkau',
+                    'Membuang sampah dan membersihkan drainase',
+                ],
+            ],
+            [
+                'name' => 'Sanitasi dan Disinfeksi Ruangan',
+                'category' => 'Sanitasi',
+                'price' => 50000,
+                'duration' => 60,
+                'image' => 'images/services/premium-deep-cleaning.svg',
+                'description' => 'Sterilisasi permukaan kamar menggunakan disinfektan aman untuk mengurangi bakteri, virus, dan bau tidak sedap.',
+                'includes' => [
+                    'Disinfeksi gagang pintu, saklar, meja, dan kursi',
+                    'Sanitasi permukaan tempat tidur dan furnitur',
+                    'Penyemprotan disinfektan pada sudut ruangan',
+                    'Penerapan protokol penggunaan cairan sanitasi aman',
+                ],
+            ],
         ];
 
         foreach ($services as $item) {

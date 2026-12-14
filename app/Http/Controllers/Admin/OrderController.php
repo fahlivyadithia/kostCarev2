@@ -6,14 +6,34 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Service;
 
 class OrderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $orders = Order::with(['user', 'service', 'assignment.cleaner'])->latest()->paginate(15);
+        $orders = Order::with(['user', 'service', 'assignment.cleaner'])
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where(function ($query) use ($request) {
+                    $query->whereKey((int) $request->search)
+                        ->orWhereHas('user', fn ($user) => $user->where('name', 'like', '%'.$request->search.'%'));
+                });
+            })
+            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->status))
+            ->when($request->filled('service'), fn ($query) => $query->where('service_id', $request->service))
+            ->when($request->filled('date'), fn ($query) => $query->whereDate('order_date', $request->date))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('admin.orders.index', compact('orders'));
+        $stats = [
+            'all' => Order::count(),
+            'pending' => Order::where('status', 'pending')->count(),
+            'running' => Order::where('status', 'in_progress')->count(),
+            'completed' => Order::where('status', 'completed')->count(),
+        ];
+        $services = Service::orderBy('name')->get(['id', 'name']);
+        return view('admin.orders.index', compact('orders', 'stats', 'services'));
     }
 
     public function show(Order $order)

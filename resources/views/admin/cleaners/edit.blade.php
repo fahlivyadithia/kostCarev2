@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Edit Petugas')
+@section('content')
+<div class="mb-4"><a class="text-decoration-none" href="{{ route('admin.cleaners.index') }}"><i class="bi bi-arrow-left me-1"></i>Data Petugas</a><h1 class="h3 fw-bold mt-2">Edit Petugas</h1></div>
+<div class="card p-4">@include('partials.alerts')<form method="POST" action="{{ route('admin.cleaners.update',$cleaner) }}">@csrf @method('PUT')<div class="row g-3"><div class="col-md-6"><label class="form-label">Nama</label><input name="name" class="form-control" value="{{ old('name',$cleaner->name) }}" required></div><div class="col-md-6"><label class="form-label">Email</label><input type="email" name="email" class="form-control" value="{{ old('email',$cleaner->email) }}" required></div><div class="col-md-6"><label class="form-label">Nomor Telepon</label><input name="phone" class="form-control" value="{{ old('phone',$cleaner->phone) }}"></div><div class="col-md-6"><label class="form-label">Password Baru <span class="text-muted">(kosongkan jika tidak diubah)</span></label><input type="password" name="password" class="form-control" minlength="8"></div></div><div class="d-flex gap-2 mt-4"><button class="btn btn-success">Simpan Perubahan</button><a class="btn btn-light border" href="{{ route('admin.cleaners.index') }}">Batal</a></div></form></div>
+@endsection
