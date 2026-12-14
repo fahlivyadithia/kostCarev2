@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FEF0C7"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#D97706" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="328" rx="205" ry="22" fill="#142D46" fill-opacity="0.08"/>
+      <!-- Moving Boxes + Clean Home Key -->
+      <rect x="156" y="156" width="168" height="142" rx="18" fill="#FDE68A" stroke="#D97706" stroke-width="4"/>
+      <path d="M156 202 H324 M240 156 V202" stroke="#D97706" stroke-width="4"/>
+      <circle cx="410" cy="212" r="56" fill="#20A879"/>
+      <path d="M388 214 L410 194 L432 214 V238 H388 V214 Z" fill="#FFFFFF"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#D97706"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#D97706" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#D97706" fill-opacity="0.35"/>
+</svg>

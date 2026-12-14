@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5F4FC"/>
+      <stop offset="100%" stop-color="#CEEAF8"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#0EA5E9" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="326" rx="196" ry="22" fill="#142D46" fill-opacity="0.08"/>
+      <!-- Bathtub & Shower Droplets -->
+      <rect x="168" y="206" width="304" height="96" rx="40" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="4"/>
+      <rect x="150" y="190" width="340" height="26" rx="13" fill="#142D46"/>
+      <path d="M214 190 V120 C214 102 234 92 250 102 L262 110" stroke="#142D46" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="272" cy="136" r="8" fill="#0EA5E9"/>
+      <circle cx="292" cy="154" r="9" fill="#38BDF8"/>
+      <circle cx="260" cy="160" r="6" fill="#0EA5E9"/>
+      <circle cx="394" cy="158" r="22" fill="#FFFFFF" fill-opacity="0.85"/>
+      <circle cx="426" cy="132" r="14" fill="#FFFFFF" fill-opacity="0.85"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#0EA5E9"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#0EA5E9" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#0EA5E9" fill-opacity="0.35"/>
+</svg>

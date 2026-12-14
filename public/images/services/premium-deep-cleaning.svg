@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5F5EE"/>
+      <stop offset="100%" stop-color="#CEEBE0"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#20A879" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#20A879" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#20A879" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="328" rx="200" ry="22" fill="#142D46" fill-opacity="0.09"/>
+      <!-- Premium Gold/Emerald Star Shield -->
+      <rect x="166" y="114" width="308" height="186" rx="28" fill="#142D46"/>
+      <path d="M320 138 L338 182 L384 186 L348 216 L360 262 L320 236 L280 262 L292 216 L256 186 L302 182 Z" fill="#20A879"/>
+      <circle cx="222" cy="166" r="12" fill="#38D39F"/>
+      <circle cx="418" cy="242" r="14" fill="#38D39F"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#20A879"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#20A879" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#20A879" fill-opacity="0.35"/>
+</svg>

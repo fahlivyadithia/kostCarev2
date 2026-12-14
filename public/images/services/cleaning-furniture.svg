@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#142D46" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#142D46" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#142D46" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="328" rx="190" ry="22" fill="#142D46" fill-opacity="0.08"/>
+      <!-- Wardrobe & Study Shelf -->
+      <rect x="196" y="102" width="248" height="198" rx="20" fill="#FFFFFF" stroke="#142D46" stroke-width="6"/>
+      <line x1="320" y1="102" x2="320" y2="300" stroke="#142D46" stroke-width="4"/>
+      <circle cx="300" cy="200" r="8" fill="#20A879"/>
+      <circle cx="340" cy="200" r="8" fill="#20A879"/>
+      <rect x="220" y="128" width="76" height="26" rx="8" fill="#E8F7F1"/>
+      <rect x="344" y="128" width="76" height="26" rx="8" fill="#E8F7F1"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#142D46"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#142D46" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#142D46" fill-opacity="0.35"/>
+</svg>

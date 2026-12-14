@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAF2FE"/>
+      <stop offset="100%" stop-color="#D6E6FD"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#2563EB" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="330" rx="220" ry="22" fill="#142D46" fill-opacity="0.08"/>
+      <!-- Gleaming Tiled Floor & Mop -->
+      <path d="M120 264 L320 184 L520 264 L320 336 Z" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="3"/>
+      <path d="M220 224 L420 300 M320 184 L320 336 M220 300 L420 224" stroke="#E2E8F0" stroke-width="2.5"/>
+      <rect x="336" y="74" width="14" height="162" rx="7" fill="#142D46" transform="rotate(16 336 74)"/>
+      <rect x="256" y="220" width="96" height="30" rx="15" fill="#20A879"/>
+      <path d="M266 235 H342" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#2563EB"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#2563EB" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#2563EB" fill-opacity="0.35"/>
+</svg>

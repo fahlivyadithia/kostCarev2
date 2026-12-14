@@ -1,0 +1,48 @@
+<?php
+
+use App\Http\Controllers\Admin\AssignmentController as AdminAssignmentController;
+use App\Http\Controllers\Admin\CleanerController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Cleaner\JobController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Mahasiswa\OrderController as MahasiswaOrderController;
+use App\Http\Controllers\Mahasiswa\ServiceController as MahasiswaServiceController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return auth()->check() ? redirect()->route('dashboard') : view('auth.login');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'create'])->name('login');
+    Route::post('/login', [AuthController::class, 'store'])->name('login.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    Route::prefix('mahasiswa')->name('mahasiswa.')->middleware('role:mahasiswa')->group(function () {
+        Route::get('/services', [MahasiswaServiceController::class, 'index'])->name('services.index');
+        Route::get('/services/{service}', [MahasiswaServiceController::class, 'show'])->name('services.show');
+        Route::resource('orders', MahasiswaOrderController::class);
+    });
+
+    Route::prefix('cleaner')->name('cleaner.')->middleware('role:cleaner')->group(function () {
+        Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
+        Route::get('/jobs/{assignment}', [JobController::class, 'show'])->name('jobs.show');
+        Route::post('/jobs/{order}/accept', [JobController::class, 'accept'])->name('jobs.accept');
+        Route::patch('/jobs/{assignment}', [JobController::class, 'update'])->name('jobs.update');
+    });
+
+    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
+        Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
+        Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+        Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
+        Route::resource('services', ServiceController::class)->except('show');
+        Route::get('/cleaners', [CleanerController::class, 'index'])->name('cleaners.index');
+        Route::resource('assignments', AdminAssignmentController::class)->only(['index', 'store', 'update', 'destroy']);
+    });
+});

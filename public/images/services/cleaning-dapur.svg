@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF5E7"/>
+      <stop offset="100%" stop-color="#FCE8C8"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#D97706" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="326" rx="210" ry="22" fill="#142D46" fill-opacity="0.08"/>
+      <!-- Kitchen Counter & Stove -->
+      <rect x="150" y="176" width="340" height="132" rx="20" fill="#FFFFFF"/>
+      <rect x="150" y="164" width="340" height="22" rx="10" fill="#142D46"/>
+      <rect x="176" y="204" width="126" height="84" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+      <circle cx="239" cy="246" r="24" fill="#142D46"/>
+      <circle cx="239" cy="246" r="12" fill="#F59E0B"/>
+      <rect x="330" y="204" width="134" height="84" rx="14" fill="#E8F7F1"/>
+      <path d="M396 122 C396 102 424 102 424 122 V164" stroke="#142D46" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="397" cy="244" rx="34" ry="12" fill="#20A879" fill-opacity="0.35"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#D97706"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#D97706" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#D97706" fill-opacity="0.35"/>
+</svg>

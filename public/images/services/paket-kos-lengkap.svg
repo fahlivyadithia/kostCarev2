@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F7F1"/>
+      <stop offset="100%" stop-color="#CEEEE2"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#20A879" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#20A879" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#20A879" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="328" rx="200" ry="22" fill="#142D46" fill-opacity="0.08"/>
+      <!-- All-in-One Kos Checklist Bundle -->
+      <rect x="172" y="108" width="296" height="196" rx="28" fill="#142D46"/>
+      <rect x="198" y="134" width="244" height="144" rx="18" fill="#FFFFFF"/>
+      <circle cx="320" cy="206" r="46" fill="#E8F7F1"/>
+      <path d="M298 206 L313 221 L344 190" stroke="#20A879" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#20A879"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#20A879" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#20A879" fill-opacity="0.35"/>
+</svg>

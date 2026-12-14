@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9FBF2"/>
+      <stop offset="100%" stop-color="#D1F4E2"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#10B981" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="324" rx="212" ry="22" fill="#142D46" fill-opacity="0.08"/>
+      <!-- Hygienic Mattress + UV Shield -->
+      <rect x="142" y="164" width="356" height="128" rx="26" fill="#FFFFFF" stroke="#20A879" stroke-width="5"/>
+      <rect x="164" y="186" width="312" height="84" rx="16" fill="#E8F7F1"/>
+      <circle cx="242" cy="228" r="24" fill="#20A879"/>
+      <path d="M231 228 L239 236 L254 220" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="288" y="212" width="156" height="14" rx="7" fill="#142D46" fill-opacity="0.22"/>
+      <rect x="288" y="236" width="112" height="12" rx="6" fill="#142D46" fill-opacity="0.14"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#10B981"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#10B981" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#10B981" fill-opacity="0.35"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2F5EE"/>
+      <stop offset="100%" stop-color="#C8EBDD"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#142D46" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#142D46" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#142D46" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="328" rx="190" ry="22" fill="#142D46" fill-opacity="0.09"/>
+      <circle cx="320" cy="196" r="112" fill="#FFFFFF"/>
+      <circle cx="320" cy="196" r="88" fill="#E8F7F1"/>
+      <!-- Vacuum + Sparkle Shield -->
+      <rect x="262" y="182" width="116" height="68" rx="34" fill="#142D46"/>
+      <circle cx="294" cy="216" r="18" fill="#20A879"/>
+      <path d="M350 182 V136 C350 120 368 112 382 122 L404 138" stroke="#20A879" stroke-width="10" stroke-linecap="round"/>
+      <path d="M320 112 L327 134 L349 141 L327 148 L320 170 L313 148 L291 141 L313 134 Z" fill="#20A879"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#142D46"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#142D46" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#142D46" fill-opacity="0.35"/>
+</svg>

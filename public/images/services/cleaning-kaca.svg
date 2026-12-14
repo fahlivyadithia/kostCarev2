@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6FAFD"/>
+      <stop offset="100%" stop-color="#CCF2F9"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="85" r="145" fill="#0891B2" fill-opacity="0.14"/>
+  <circle cx="110" cy="340" r="130" fill="#142D46" fill-opacity="0.06"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+      <ellipse cx="320" cy="330" rx="180" ry="20" fill="#142D46" fill-opacity="0.08"/>
+      <!-- Sunlit Window & Squeegee -->
+      <rect x="190" y="88" width="260" height="218" rx="22" fill="#FFFFFF" stroke="#142D46" stroke-width="8"/>
+      <rect x="208" y="106" width="224" height="182" rx="14" fill="#CFFAFE"/>
+      <line x1="320" y1="106" x2="320" y2="288" stroke="#FFFFFF" stroke-width="7"/>
+      <line x1="208" y1="197" x2="432" y2="197" stroke="#FFFFFF" stroke-width="7"/>
+      <path d="M234 176 L288 122 M254 186 L298 142" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+      <rect x="350" y="218" width="66" height="16" rx="8" fill="#20A879" transform="rotate(-24 350 218)"/>
+    
+  <!-- Ambient Sparkles -->
+  <path d="M524 94 L529 110 L545 115 L529 120 L524 136 L519 120 L503 115 L519 110 Z" fill="#0891B2"/>
+  <path d="M116 106 L119 116 L129 119 L119 122 L116 132 L113 122 L103 119 L113 116 Z" fill="#142D46" fill-opacity="0.25"/>
+  <circle cx="556" cy="290" r="8" fill="#0891B2" fill-opacity="0.4"/>
+  <circle cx="88" cy="245" r="6" fill="#0891B2" fill-opacity="0.35"/>
+</svg>
