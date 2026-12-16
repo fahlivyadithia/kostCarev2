@@ -3,15 +3,19 @@
 namespace App\Http\Controllers\Cleaner;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Cleaner\UpdateJobRequest;
 use App\Models\Assignment;
 use App\Models\Order;
 use App\Models\WorkEvidence;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class JobController extends Controller
 {
+    use AuthorizesRequests;
+    
     public function index()
     {
         $availableOrders = Order::with(['service', 'user'])
@@ -25,7 +29,7 @@ class JobController extends Controller
 
     public function show(Assignment $assignment)
     {
-        $this->authorizeAssignment($assignment);
+        $this->authorize('view', $assignment);
         $assignment->load(['order.service', 'order.user', 'evidence']);
 
         return view('cleaner.jobs.show', compact('assignment'));
@@ -47,15 +51,12 @@ class JobController extends Controller
         return redirect()->route('cleaner.jobs.index')->with('success', 'Pekerjaan berhasil diterima.');
     }
 
-    public function update(Request $request, Assignment $assignment)
+    public function update(UpdateJobRequest $request, Assignment $assignment)
     {
-        $this->authorizeAssignment($assignment);
-        $data = $request->validate([
-            'status' => ['required', 'in:sedang_dikerjakan,selesai'],
-            'photo_before' => ['nullable', 'image', 'max:5120'],
-            'photo_after' => ['nullable', 'image', 'max:5120'],
-            'description' => ['nullable', 'string', 'max:2000'],
-        ]);
+        $this->authorize('update', $assignment);
+        
+        $data = $request->validated();
+        
         abort_unless(
             ($assignment->status === 'diterima' && $data['status'] === 'sedang_dikerjakan')
             || ($assignment->status === 'sedang_dikerjakan' && $data['status'] === 'selesai'),
@@ -97,10 +98,5 @@ class JobController extends Controller
         });
 
         return redirect()->route('cleaner.jobs.show', $assignment)->with('success', 'Status pekerjaan berhasil diperbarui.');
-    }
-
-    private function authorizeAssignment(Assignment $assignment): void
-    {
-        abort_unless($assignment->cleaner_id === auth()->id(), 404);
     }
 }
