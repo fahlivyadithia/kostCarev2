@@ -33,7 +33,9 @@ Route::middleware('auth')->group(function () {
     Route::prefix('cleaner')->name('cleaner.')->middleware('role:cleaner')->group(function () {
         Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
         Route::get('/jobs/{assignment}', [JobController::class, 'show'])->name('jobs.show');
-        Route::post('/jobs/{order}/accept', [JobController::class, 'accept'])->name('jobs.accept');
+        Route::post('/jobs/{order}/accept', [JobController::class, 'accept'])
+            ->middleware('throttle:10,1')
+            ->name('jobs.accept');
         Route::patch('/jobs/{assignment}', [JobController::class, 'update'])->name('jobs.update');
     });
 
