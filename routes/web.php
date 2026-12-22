@@ -52,6 +52,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
         Route::resource('services', ServiceController::class);
+        Route::get('/cleaners/{cleaner}/completed-jobs', [CleanerController::class, 'completedJobs'])
+            ->name('cleaners.completed-jobs');
         Route::resource('cleaners', CleanerController::class)->except('show');
         Route::resource('assignments', AdminAssignmentController::class)->only(['index', 'store', 'update', 'destroy']);
     });
