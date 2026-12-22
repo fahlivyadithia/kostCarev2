@@ -253,6 +253,10 @@ class KostCareWorkflowTest extends TestCase
         ])->assertRedirect(route('admin.assignments.index'));
         $assignment = Assignment::where('order_id', $order->id)->firstOrFail();
         $this->assertSame($cleaner->id, $assignment->cleaner_id);
+        $this->get(route('admin.assignments.index'))
+            ->assertOk()
+            ->assertSee(route('admin.orders.show', $order))
+            ->assertDontSee('Bukti');
 
         $this->from(route('admin.assignments.index'))
             ->delete(route('admin.assignments.destroy', $assignment))
@@ -273,5 +277,71 @@ class KostCareWorkflowTest extends TestCase
         $this->delete(route('admin.services.destroy', $unusedService))
             ->assertRedirect(route('admin.services.index'));
         $this->assertDatabaseMissing('services', ['id' => $unusedService->id]);
+    }
+
+    public function test_admin_can_view_only_a_cleaners_completed_jobs(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $student = User::factory()->create(['role' => 'mahasiswa']);
+        $cleaner = User::factory()->create(['role' => 'cleaner']);
+        $completedService = Service::create([
+            'name' => 'Layanan Selesai',
+            'description' => 'Pekerjaan yang sudah selesai.',
+            'price' => 50000,
+            'duration' => 60,
+            'status' => true,
+        ]);
+        $activeService = Service::create([
+            'name' => 'Layanan Berjalan',
+            'description' => 'Pekerjaan yang masih berjalan.',
+            'price' => 50000,
+            'duration' => 60,
+            'status' => true,
+        ]);
+        $completedOrder = Order::create([
+            'user_id' => $student->id,
+            'service_id' => $completedService->id,
+            'order_date' => now()->subDay()->toDateString(),
+            'order_time' => '10:00',
+            'address' => 'Alamat selesai',
+            'status' => 'completed',
+        ]);
+        $activeOrder = Order::create([
+            'user_id' => $student->id,
+            'service_id' => $activeService->id,
+            'order_date' => now()->toDateString(),
+            'order_time' => '11:00',
+            'address' => 'Alamat berjalan',
+            'status' => 'in_progress',
+        ]);
+        Assignment::create([
+            'order_id' => $completedOrder->id,
+            'cleaner_id' => $cleaner->id,
+            'accepted_at' => now()->subDay(),
+            'completed_at' => now(),
+            'status' => 'selesai',
+        ]);
+        Assignment::create([
+            'order_id' => $activeOrder->id,
+            'cleaner_id' => $cleaner->id,
+            'accepted_at' => now(),
+            'started_at' => now(),
+            'status' => 'sedang_dikerjakan',
+        ]);
+
+        $response = $this->actingAs($admin)
+            ->get(route('admin.cleaners.completed-jobs', $cleaner))
+            ->assertOk()
+            ->assertSee('Layanan Selesai')
+            ->assertDontSee('Layanan Berjalan');
+
+        $this->assertSame(1, $response->viewData('assignments')->total());
+        $this->get(route('admin.cleaners.index'))
+            ->assertOk()
+            ->assertSee('1 selesai');
+
+        $this->actingAs($student)
+            ->get(route('admin.cleaners.completed-jobs', $cleaner))
+            ->assertForbidden();
     }
 }

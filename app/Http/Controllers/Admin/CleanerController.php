@@ -13,6 +13,9 @@ class CleanerController extends Controller
     {
         $cleaners = User::where('role', 'cleaner')
             ->withCount('assignments')
+            ->withCount([
+                'assignments as completed_assignments_count' => fn ($query) => $query->where('status', 'selesai'),
+            ])
             ->when($request->filled('search'), fn ($query) => $query->where(function ($query) use ($request) {
                 $query->where('name', 'like', '%'.$request->search.'%')
                     ->orWhere('email', 'like', '%'.$request->search.'%')
@@ -26,6 +29,19 @@ class CleanerController extends Controller
             ->withQueryString();
 
         return view('admin.cleaners.index', compact('cleaners'));
+    }
+
+    public function completedJobs(User $cleaner)
+    {
+        abort_unless($cleaner->role === 'cleaner', 404);
+
+        $assignments = $cleaner->assignments()
+            ->with(['order.user', 'order.service'])
+            ->where('status', 'selesai')
+            ->latest('completed_at')
+            ->paginate(12);
+
+        return view('admin.cleaners.completed-jobs', compact('cleaner', 'assignments'));
     }
 
     public function create()
@@ -43,12 +59,14 @@ class CleanerController extends Controller
         ]);
         $data['role'] = 'cleaner';
         User::create($data);
+
         return redirect()->route('admin.cleaners.index')->with('success', 'Akun petugas berhasil ditambahkan.');
     }
 
     public function edit(User $cleaner)
     {
         abort_unless($cleaner->role === 'cleaner', 404);
+
         return view('admin.cleaners.edit', compact('cleaner'));
     }
 
@@ -65,6 +83,7 @@ class CleanerController extends Controller
             unset($data['password']);
         }
         $cleaner->update($data);
+
         return redirect()->route('admin.cleaners.index')->with('success', 'Data petugas berhasil diperbarui.');
     }
 
@@ -75,6 +94,7 @@ class CleanerController extends Controller
             return back()->with('error', 'Petugas tidak dapat dihapus karena masih memiliki riwayat penugasan.');
         }
         $cleaner->delete();
+
         return back()->with('success', 'Akun petugas berhasil dihapus.');
     }
 }
