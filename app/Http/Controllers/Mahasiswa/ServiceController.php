@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
+use App\Models\Favorite;
 use App\Models\Service;
 use Illuminate\Http\Request;
 
@@ -134,6 +135,10 @@ class ServiceController extends Controller
                 ->get();
         }
 
-        return view('mahasiswa.services.show', compact('service', 'relatedServices'));
+        $isFavorite = Favorite::where('user_id', auth()->id())
+            ->where('service_id', $service->id)
+            ->exists();
+
+        return view('mahasiswa.services.show', compact('service', 'relatedServices', 'isFavorite'));
     }
 }

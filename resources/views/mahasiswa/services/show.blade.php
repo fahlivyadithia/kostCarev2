@@ -96,6 +96,22 @@
             <a href="{{ route('mahasiswa.orders.create', ['service_id' => $service->id]) }}" class="btn btn-success btn-lg w-100 fw-semibold mb-2">
                 <i class="bi bi-calendar-check me-2"></i>Pesan Sekarang
             </a>
+            @if($isFavorite)
+                <form method="POST" action="{{ route('mahasiswa.favorites.destroy', $service) }}" class="mb-2">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-outline-danger w-100">
+                        <i class="bi bi-heartbreak me-2"></i>Hapus dari Favorit
+                    </button>
+                </form>
+            @else
+                <form method="POST" action="{{ route('mahasiswa.favorites.store', $service) }}" class="mb-2">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger w-100">
+                        <i class="bi bi-heart me-2"></i>Simpan ke Favorit
+                    </button>
+                </form>
+            @endif
             <a href="{{ route('mahasiswa.services.index') }}" class="btn btn-outline-secondary kc-btn-soft w-100">
                 <i class="bi bi-arrow-left me-1"></i>Kembali ke Katalog
             </a>
