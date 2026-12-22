@@ -1,6 +1,7 @@
 <?php
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CleanerJobController;
@@ -35,10 +36,30 @@ Route::middleware(['auth:sanctum'])->prefix('cleaner')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 });
 =======
+=======
+use App\Http\Controllers\Api\Admin\AssignmentController as AdminAssignmentController;
+use App\Http\Controllers\Api\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Api\Admin\CleanerController as AdminCleanerController;
+use App\Http\Controllers\Api\Admin\ServiceController as AdminServiceController;
+>>>>>>> upstream/main
 use App\Http\Controllers\Api\Mahasiswa\AddressController;
 use App\Http\Controllers\Api\Mahasiswa\FavoriteController;
 use App\Http\Controllers\Api\Mahasiswa\OrderController;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/admin/login', [AdminAuthController::class, 'login'])
+    ->middleware('throttle:10,1')
+    ->name('api.admin.login');
+
+Route::middleware(['auth:sanctum', 'role:admin'])
+    ->prefix('admin')
+    ->name('api.admin.')
+    ->group(function () {
+        Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
+        Route::apiResource('services', AdminServiceController::class);
+        Route::apiResource('cleaners', AdminCleanerController::class);
+        Route::apiResource('assignments', AdminAssignmentController::class);
+    });
 
 Route::middleware(['web', 'auth', 'role:mahasiswa'])
     ->prefix('mahasiswa')

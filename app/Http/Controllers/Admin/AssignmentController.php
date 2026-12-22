@@ -15,7 +15,6 @@ class AssignmentController extends Controller
     public function index()
     {
         $assignments = Assignment::with(['order.user', 'order.service', 'cleaner'])
-            ->with(['evidence'])
             ->latest()
             ->paginate(15);
         $cleaners = User::where('role', 'cleaner')->orderBy('name')->get();
