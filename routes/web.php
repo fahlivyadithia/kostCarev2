@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Cleaner\JobController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Mahasiswa\AccountController as MahasiswaAccountController;
 use App\Http\Controllers\Mahasiswa\OrderController as MahasiswaOrderController;
 use App\Http\Controllers\Mahasiswa\ServiceController as MahasiswaServiceController;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,13 @@ Route::middleware('auth')->group(function () {
     Route::prefix('mahasiswa')->name('mahasiswa.')->middleware('role:mahasiswa')->group(function () {
         Route::get('/services', [MahasiswaServiceController::class, 'index'])->name('services.index');
         Route::get('/services/{service}', [MahasiswaServiceController::class, 'show'])->name('services.show');
+        Route::get('/favorites', [MahasiswaAccountController::class, 'favorites'])->name('favorites.index');
+        Route::post('/favorites/{service}', [MahasiswaAccountController::class, 'storeFavorite'])->name('favorites.store');
+        Route::delete('/favorites/{service}', [MahasiswaAccountController::class, 'destroyFavorite'])->name('favorites.destroy');
+        Route::get('/addresses', [MahasiswaAccountController::class, 'addresses'])->name('addresses.index');
+        Route::post('/addresses', [MahasiswaAccountController::class, 'storeAddress'])->name('addresses.store');
+        Route::patch('/addresses/{address}', [MahasiswaAccountController::class, 'updateAddress'])->name('addresses.update');
+        Route::delete('/addresses/{address}', [MahasiswaAccountController::class, 'destroyAddress'])->name('addresses.destroy');
         Route::resource('orders', MahasiswaOrderController::class);
     });
 

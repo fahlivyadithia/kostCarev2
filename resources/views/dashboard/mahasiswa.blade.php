@@ -87,6 +87,15 @@
     </div>
 </section>
 
+<section class="d-flex flex-wrap gap-2 mb-5" aria-label="Menu pribadi">
+    <a href="{{ route('mahasiswa.favorites.index') }}" class="btn btn-outline-danger kc-btn-soft">
+        <i class="bi bi-heart me-1"></i> Layanan Favorit
+    </a>
+    <a href="{{ route('mahasiswa.addresses.index') }}" class="btn btn-outline-secondary kc-btn-soft">
+        <i class="bi bi-geo-alt me-1"></i> Alamat Tersimpan
+    </a>
+</section>
+
 {{-- 3. Kategori Layanan --}}
 <section class="mb-5">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">

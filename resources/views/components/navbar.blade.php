@@ -35,6 +35,16 @@
                                 <i class="bi bi-receipt me-1"></i> Pesanan Saya
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link kc-nav-link {{ request()->routeIs('mahasiswa.favorites.*') ? 'active' : '' }}" href="{{ route('mahasiswa.favorites.index') }}">
+                                <i class="bi bi-heart me-1"></i> Favorit
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link kc-nav-link {{ request()->routeIs('mahasiswa.addresses.*') ? 'active' : '' }}" href="{{ route('mahasiswa.addresses.index') }}">
+                                <i class="bi bi-geo-alt me-1"></i> Alamat
+                            </a>
+                        </li>
                     @elseif(auth()->user()->role === 'cleaner')
                         <li class="nav-item">
                             <a class="nav-link kc-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
